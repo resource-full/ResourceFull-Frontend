@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import FormMultiSelect from "@/app/components/ui/FormMultiSelect";
-import { COUNTRIES, SKILLS_OPTIONS, CONTENT_EXPERIENCE_OPTIONS } from "@/app/lib/constants/onboarding";
+import { COUNTRIES, CONTENT_INDUSTRY_OPTIONS, CONTENT_EXPERIENCE_OPTIONS } from "@/app/lib/constants/onboarding";
 import { resourceAPI } from "@/app/lib/api/resource";
 import styles from "./page.module.css";
 
@@ -121,26 +121,24 @@ export default function AddResourcePage() {
         ? CONTENT_EXPERIENCE_OPTIONS.find(e => e.value === experiences[0])?.label
         : 'Professional (above 6 years)';
         
-      const industryLabel = industries.length > 0 
-        ? SKILLS_OPTIONS.find(s => s.value === industries[0])?.label 
+      const industryLabel = industries.length > 0
+        ? CONTENT_INDUSTRY_OPTIONS.find(s => s.value === industries[0])?.label
         : 'Software Development';
 
       formData.append('applicableLocation', locationLabel || 'Worldwide');
       formData.append('experience', experienceLabel || 'Professional (above 6 years)');
-      
-      // The backend seems strictly configured for 'Software Development' instead of 'Web Development'
-      formData.append('industry', 'Software Development');
+      formData.append('industry', industryLabel || 'Software Development');
       
       formData.append('isFree', isFree.toString());
       formData.append('price', price || '0');
-      formData.append('currency', 'USD');
+      formData.append('currency', 'NGN');
       
       // Temporary fix: Do not send hubId because the mock IDs won't exist for this user in the backend
       // if (hubs.length > 0 && hubs[0] !== "create") {
       //   formData.append('hubId', hubs[0]);
       // }
       
-      formData.append('status', 'draft');
+      formData.append('status', actionType === 'post' ? 'public' : 'draft');
 
       const response = await resourceAPI.createResource(formData);
 
@@ -331,12 +329,11 @@ export default function AddResourcePage() {
 
             <FormMultiSelect
               label="Industry"
-              options={SKILLS_OPTIONS}
+              options={CONTENT_INDUSTRY_OPTIONS}
               selected={industries}
               onChange={setIndustries}
               isOpen={openDropdown === 'industry'}
               onToggle={() => toggleDropdown('industry')}
-              enableSearch
               closeOnSelect
             />
 

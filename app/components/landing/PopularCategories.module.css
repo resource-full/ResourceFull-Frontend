@@ -113,7 +113,8 @@
 
 @media (max-width: 640px) {
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
 
   .section {
@@ -121,7 +122,23 @@
   }
 
   .card {
-    min-height: 250px;
+    padding: 16px;
+    min-height: 160px;
     height: auto;
+  }
+
+  .cardTitle {
+    font-size: 15px;
+  }
+
+  .cardCount {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 420px) {
+  .card svg {
+    width: 32px;
+    height: 32px;
   }
 }

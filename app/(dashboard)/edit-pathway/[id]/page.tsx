@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 import FormMultiSelect from "@/app/components/ui/FormMultiSelect";
-import { COUNTRIES, SKILLS_OPTIONS, CONTENT_EXPERIENCE_OPTIONS } from "@/app/lib/constants/onboarding";
+import { COUNTRIES, CONTENT_INDUSTRY_OPTIONS, CONTENT_EXPERIENCE_OPTIONS } from "@/app/lib/constants/onboarding";
 import { resourceAPI } from "@/app/lib/api/resource";
 import { pathwayAPI } from "@/app/lib/api/pathway";
 import { Resource } from "@/app/lib/types/resource";
@@ -222,7 +222,7 @@ export default function EditPathwayPage() {
         industry: industries.join(","),
         isFree,
         price: Number(price.replace(/[^0-9.]/g, "")) || 0,
-        currency: "USD",
+        currency: "NGN",
         tags: [],
         hubId: hubs[0],
       };
@@ -413,7 +413,7 @@ export default function EditPathwayPage() {
 
           <FormMultiSelect
             label="Industry"
-            options={SKILLS_OPTIONS}
+            options={CONTENT_INDUSTRY_OPTIONS}
             selected={industries}
             onChange={setIndustries}
             isOpen={openDropdown === 'industry'}

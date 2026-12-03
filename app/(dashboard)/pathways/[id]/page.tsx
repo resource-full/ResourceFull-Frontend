@@ -80,6 +80,17 @@ export default function PathwayDetailsPage({ params }: { params: Promise<{ id: s
   const [paymentError, setPaymentError] = useState<string | null>(null);
   const [isSaved, setIsSaved] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [showShareToast, setShowShareToast] = useState(false);
+
+  const handleShare = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setShowShareToast(true);
+      setTimeout(() => setShowShareToast(false), 2500);
+    } catch (err) {
+      console.error("Failed to copy share link", err);
+    }
+  };
   const [stats, setStats] = useState<InteractionStats | null>(null);
   const { displayPathways, isLoadingPathways } = useDashboardData();
   const [pathway, setPathway] = useState(MOCK_PATHWAY);
@@ -298,7 +309,7 @@ export default function PathwayDetailsPage({ params }: { params: Promise<{ id: s
                     <span className={styles.authorName}>{pathway.authorName}</span>
                   </div>
                   <div className={styles.headerActions}>
-                    <button className={styles.iconBtn} aria-label="Share"><ShareIcon /></button>
+                    <button className={styles.iconBtn} aria-label="Share" onClick={handleShare}><ShareIcon /></button>
                     <button
                       className={styles.iconBtn}
                       aria-label="Bookmark"
@@ -473,6 +484,19 @@ export default function PathwayDetailsPage({ params }: { params: Promise<{ id: s
           </div>
         </aside>
       </div>
+
+      {showShareToast && (
+        <div
+          style={{
+            position: "fixed", bottom: 24, left: "50%", transform: "translateX(-50%)", zIndex: 2000,
+            background: "#024385", color: "#fff", padding: "10px 20px", borderRadius: "9999px",
+            fontSize: "0.875rem", fontWeight: 500, boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+          }}
+          role="status"
+        >
+          Link copied to clipboard!
+        </div>
+      )}
     </div>
   );
 }

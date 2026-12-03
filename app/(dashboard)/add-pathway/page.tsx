@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import FormMultiSelect from "@/app/components/ui/FormMultiSelect";
-import { COUNTRIES, SKILLS_OPTIONS, CONTENT_EXPERIENCE_OPTIONS } from "@/app/lib/constants/onboarding";
+import { COUNTRIES, CONTENT_INDUSTRY_OPTIONS, CONTENT_EXPERIENCE_OPTIONS } from "@/app/lib/constants/onboarding";
 import { pathwayAPI } from "@/app/lib/api/pathway";
 import { resourceAPI } from "@/app/lib/api/resource";
 import { Resource } from "@/app/lib/types/resource";
@@ -164,7 +164,7 @@ export default function AddPathwayPage() {
         : 'Undergraduate';
 
       const industryLabel = industries.length > 0
-        ? SKILLS_OPTIONS.find(s => s.value === industries[0])?.label
+        ? CONTENT_INDUSTRY_OPTIONS.find(s => s.value === industries[0])?.label
         : 'Software Development';
 
       const blocks = nodes.map((node, index) => {
@@ -186,11 +186,12 @@ export default function AddPathwayPage() {
         blocks,
         applicableLocation: locationLabel || 'Worldwide',
         experience: experienceLabel || 'Undergraduate',
-        industry: 'Software Development',
+        industry: industryLabel || 'Software Development',
         isFree,
         price: isFree ? 0 : Number(price) || 0,
         currency: 'NGN',
         tags: ['webdev'],
+        status: actionType === 'post' ? 'public' : 'draft',
       };
 
       // Temporary fix: Do not send hubId because the mock IDs won't exist for this user in the backend
@@ -380,7 +381,7 @@ export default function AddPathwayPage() {
 
           <FormMultiSelect
             label="Industry"
-            options={SKILLS_OPTIONS}
+            options={CONTENT_INDUSTRY_OPTIONS}
             selected={industries}
             onChange={setIndustries}
             isOpen={openDropdown === 'industry'}

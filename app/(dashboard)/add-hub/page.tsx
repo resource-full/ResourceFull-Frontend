@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import FormMultiSelect from "@/app/components/ui/FormMultiSelect";
-import { COUNTRIES, SKILLS_OPTIONS, CONTENT_EXPERIENCE_OPTIONS } from "@/app/lib/constants/onboarding";
+import { COUNTRIES, CONTENT_INDUSTRY_OPTIONS, CONTENT_EXPERIENCE_OPTIONS } from "@/app/lib/constants/onboarding";
 import { resourceAPI } from "@/app/lib/api/resource";
 import { pathwayAPI } from "@/app/lib/api/pathway";
 import { hubAPI } from "@/app/lib/api/hub";
@@ -161,6 +161,7 @@ export default function AddHubPage() {
           experience: experiences[0] || "Professional (above 6 years)",
           resources: selectedResources,
           pathways: selectedPathways,
+          status: "public",
         };
         const response = await hubAPI.createHub(payload);
         if (response.success) {
@@ -271,7 +272,7 @@ export default function AddHubPage() {
 
         <FormMultiSelect
           label="Industry"
-          options={SKILLS_OPTIONS}
+          options={CONTENT_INDUSTRY_OPTIONS}
           selected={industries}
           onChange={setIndustries}
           isOpen={openDropdown === 'industry'}

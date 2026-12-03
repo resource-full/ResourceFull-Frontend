@@ -22,6 +22,7 @@ interface ResourceCardProps {
   href?: string;
   isPurchased?: boolean;
   isSaved?: boolean;
+  onToggleSave?: () => void;
 }
 
 const BookmarkIcon = () => (
@@ -61,7 +62,13 @@ export default function ResourceCard({
   href,
   isPurchased,
   isSaved,
+  onToggleSave,
 }: ResourceCardProps) {
+  const handleBookmarkClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    onToggleSave?.();
+  };
   const VARIANT_CLASSES: Record<ResourceCardVariant, string> = {
     purple: styles.variantPurple,
     orange: styles.variantOrange,
@@ -87,11 +94,11 @@ export default function ResourceCard({
         {isPurchased ? (
           <div className={styles.openBadge}>Open</div>
         ) : isSaved ? (
-          <button className={styles.bookmarkBtn} aria-label="Bookmark">
+          <button className={styles.bookmarkBtn} aria-label="Remove from saved" onClick={handleBookmarkClick}>
             <BookmarkedIcon />
           </button>
         ) : (
-          <button className={styles.bookmarkBtn} aria-label="Bookmark">
+          <button className={styles.bookmarkBtn} aria-label="Save" onClick={handleBookmarkClick}>
             <BookmarkIcon />
           </button>
         )}

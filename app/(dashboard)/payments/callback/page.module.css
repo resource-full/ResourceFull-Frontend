@@ -1,0 +1,245 @@
+.pageContainer {
+  font-family: var(--font-family);
+  display: flex;
+  flex-direction: column;
+}
+
+.callbackContent {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  min-height: 60vh;
+}
+
+.stateCard {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: var(--radius-xl);
+  padding: 3rem 2rem;
+}
+
+.loadingCard {
+  background: var(--color-surface);
+}
+
+.successCard {
+  background: linear-gradient(180deg, #ecffed 0%, #ffffff 37.02%);
+}
+
+.failedCard {
+  background: linear-gradient(180deg, #fff5f5 0%, #ffffff 37.02%);
+}
+
+.pendingCard {
+  background: linear-gradient(180deg, #fff4e5 0%, #ffffff 37.02%);
+}
+
+.invalidCard {
+  background: var(--color-surface);
+}
+
+/* ---------- Icon ---------- */
+
+.iconWrapper {
+  margin-bottom: 1.5rem;
+}
+
+.checkCircle,
+.xCircle,
+.clockCircle,
+.alertCircle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.checkCircle {
+  background-color: var(--color-success);
+}
+
+.xCircle {
+  background-color: var(--color-error);
+}
+
+.clockCircle {
+  background-color: #b06a00;
+}
+
+.alertCircle {
+  background-color: var(--color-text-muted);
+}
+
+/* ---------- Spinner ---------- */
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Text ---------- */
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-heading);
+  margin: 0 0 0.5rem;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin: 0 0 2rem;
+}
+
+/* ---------- Summary card ---------- */
+
+.summaryCard {
+  width: 100%;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  text-align: left;
+}
+
+.summaryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.summaryLabel {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.summaryValue {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-heading);
+  text-align: right;
+}
+
+.referenceValue {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  font-family: monospace;
+  text-align: right;
+  word-break: break-all;
+}
+
+.typePill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+
+.buttonGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.primaryBtn {
+  background-color: var(--color-primary-hover);
+  color: white;
+  font-weight: 500;
+  padding: 1rem;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.primaryBtn:hover {
+  background-color: #012c5c;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(2, 74, 148, 0.3);
+}
+
+.secondaryBtn {
+  background-color: var(--color-input-bg);
+  color: var(--color-primary);
+  font-weight: 500;
+  padding: 1rem;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+  width: 100%;
+}
+
+.secondaryBtn:hover {
+  background-color: #eeeeee;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .stateCard {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .title {
+    font-size: 1.25rem;
+  }
+
+  .subtitle {
+    font-size: 0.9375rem;
+  }
+
+  .summaryCard {
+    padding: 1rem 1.125rem;
+  }
+
+  .summaryRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .summaryValue,
+  .referenceValue {
+    text-align: left;
+  }
+}
