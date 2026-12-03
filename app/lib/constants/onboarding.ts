@@ -100,6 +100,21 @@ export const CONTENT_EXPERIENCE_OPTIONS: SelectOption[] = [
   { value: "Professional (above 6 years)", label: "Professional (above 6 years)" },
 ];
 
+/**
+ * The `industry` field on resources/pathways/hubs is a separate, far
+ * narrower backend enum than the general SKILLS_OPTIONS/industries list —
+ * confirmed by testing every SKILLS_OPTIONS label and every value from
+ * `GET /users/industries` directly against the live API: "Software
+ * Development" is currently the only value that doesn't 400. Until the
+ * backend enum is widened, this is the only real choice — offering
+ * SKILLS_OPTIONS here was silently failing for every other selection,
+ * which is why resource/pathway/hub forms used to just hardcode the one
+ * working string regardless of what the user picked.
+ */
+export const CONTENT_INDUSTRY_OPTIONS: SelectOption[] = [
+  { value: "Software Development", label: "Software Development" },
+];
+
 export const GOALS_OPTIONS: SelectOption[] = [
   { value: "new-job", label: "Get a new job", icon: "💼" },
   { value: "new-field", label: "Transition to a new field", icon: "🔄" },

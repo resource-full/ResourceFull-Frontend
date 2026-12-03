@@ -101,7 +101,7 @@ export default function Hero() {
               {mockCards.map((card) => (
                 <div key={card.id} className={styles.miniCard} style={{ backgroundColor: card.bgColor }}>
                   <div className={styles.imageDiv}>
-                    <Image src={Pdf} alt="pdf" />
+                    <Image src={Pdf} alt="pdf" className={styles.miniCardImage} />
                   </div>
 
                   <div className={styles.cardContent}>

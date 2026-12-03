@@ -363,7 +363,18 @@ export default function HubDetailPage({ params }: { params: Promise<{ id: string
                     <span className={styles.authorName}>{hub?.owner?.name || hub?.owner?.email || "Author"}</span>
                   </div>
                   <div className={styles.heroActions}>
-                    <button className={styles.iconBtn} aria-label="Share">
+                    <button
+                      className={styles.iconBtn}
+                      aria-label="Share"
+                      onClick={async () => {
+                        try {
+                          await navigator.clipboard.writeText(window.location.href);
+                          triggerToast("Link copied to clipboard!");
+                        } catch (err) {
+                          console.error("Failed to copy share link", err);
+                        }
+                      }}
+                    >
                       <ShareIcon />
                     </button>
                     <button

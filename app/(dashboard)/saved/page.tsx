@@ -155,6 +155,23 @@ export default function SavedPage() {
         void fetchSaved();
     }, [fetchSaved]);
 
+    const [unsavingId, setUnsavingId] = useState<string | null>(null);
+
+    const handleUnsave = async (type: 'resource' | 'pathway' | 'hub', id: string) => {
+        if (unsavingId) return;
+        setUnsavingId(id);
+        try {
+            if (type === 'resource') await interactionAPI.saveResource(id);
+            else if (type === 'pathway') await pathwayAPI.unsavePathway(id);
+            else await hubAPI.unsaveHub(id);
+            await fetchSaved();
+        } catch (err) {
+            console.error("Failed to unsave item:", err);
+        } finally {
+            setUnsavingId(null);
+        }
+    };
+
     // Map raw API data to display shapes
     const displayResources = useMemo(() => {
         const mapped = savedResources.map((res, index) => ({
@@ -327,7 +344,7 @@ export default function SavedPage() {
                 return (
                     <div className={styles.resourceGrid}>
                         {filteredResources.map((resource) => (
-                            <ResourceCard key={resource.id} {...resource} href={`/resources/${resource.id}`} isSaved={true} />
+                            <ResourceCard key={resource.id} {...resource} href={`/resources/${resource.id}`} isSaved={true} onToggleSave={() => handleUnsave('resource', resource.id)} />
                         ))}
                     </div>
                 );
@@ -340,7 +357,7 @@ export default function SavedPage() {
                 return (
                     <div className={styles.pathwayGrid}>
                         {filteredPathways.map((pathway) => (
-                            <PathwayCard key={pathway.id} {...pathway} href={`/pathways/${pathway.id}`} isSaved={true} />
+                            <PathwayCard key={pathway.id} {...pathway} href={`/pathways/${pathway.id}`} isSaved={true} onToggleSave={() => handleUnsave('pathway', pathway.id)} />
                         ))}
                     </div>
                 );
@@ -353,7 +370,7 @@ export default function SavedPage() {
                 return (
                     <div className={styles.hubGrid}>
                         {filteredHubs.map((hub) => (
-                            <HubCard key={hub.id} {...hub} href={`/hubs/${hub.id}`} isSaved={true} />
+                            <HubCard key={hub.id} {...hub} href={`/hubs/${hub.id}`} isSaved={true} onToggleSave={() => handleUnsave('hub', hub.id)} />
                         ))}
                     </div>
                 );

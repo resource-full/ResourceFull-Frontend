@@ -65,5 +65,15 @@ export const pathwayAPI = {
   reorderBlocks: async (id: string, blocks: string[]) => {
     const response = await apiClient.put(`/pathways/${id}/blocks/reorder`, { blocks });
     return response.data;
+  },
+
+  savePathway: async (id: string) => {
+    const response = await apiClient.post(`/pathways/${id}/save`);
+    return response.data;
+  },
+
+  unsavePathway: async (id: string) => {
+    const response = await apiClient.delete(`/pathways/${id}/save`);
+    return response.data;
   }
 };

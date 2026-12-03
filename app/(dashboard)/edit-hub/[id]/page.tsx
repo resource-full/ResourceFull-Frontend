@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 import FormMultiSelect from "@/app/components/ui/FormMultiSelect";
-import { COUNTRIES, SKILLS_OPTIONS, CONTENT_EXPERIENCE_OPTIONS } from "@/app/lib/constants/onboarding";
+import { COUNTRIES, CONTENT_INDUSTRY_OPTIONS, CONTENT_EXPERIENCE_OPTIONS } from "@/app/lib/constants/onboarding";
 import { hubAPI } from "@/app/lib/api/hub";
 import { resourceAPI } from "@/app/lib/api/resource";
 import { pathwayAPI } from "@/app/lib/api/pathway";
@@ -332,7 +332,7 @@ export default function EditHubPage() {
 
         <FormMultiSelect
           label="Industry"
-          options={SKILLS_OPTIONS}
+          options={CONTENT_INDUSTRY_OPTIONS}
           selected={industries}
           onChange={setIndustries}
           isOpen={openDropdown === 'industry'}

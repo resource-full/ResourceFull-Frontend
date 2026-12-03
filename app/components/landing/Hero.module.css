@@ -314,6 +314,42 @@
   }
 
   .mockCardsGrid {
-    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mockCardsGrid {
+    gap: 10px;
+  }
+
+  .miniCard {
+    padding: 12px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+
+  .miniCardImage {
+    width: 28px !important;
+    height: auto !important;
+  }
+
+  .miniCardTitle {
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+
+  .miniTag {
+    font-size: 8px;
+    padding: 3px 6px;
+  }
+
+  .miniDocType {
+    font-size: 8px;
+    margin-bottom: 6px;
+  }
+
+  .microAuthor {
+    font-size: 8px;
   }
 }

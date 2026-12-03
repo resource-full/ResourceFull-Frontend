@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useParams } from "next/navigation";
 import FormMultiSelect from "@/app/components/ui/FormMultiSelect";
-import { COUNTRIES, SKILLS_OPTIONS, CONTENT_EXPERIENCE_OPTIONS } from "@/app/lib/constants/onboarding";
+import { COUNTRIES, CONTENT_INDUSTRY_OPTIONS, CONTENT_EXPERIENCE_OPTIONS } from "@/app/lib/constants/onboarding";
 import { resourceAPI } from "@/app/lib/api/resource";
 import { Resource } from "@/app/lib/types/resource";
 import styles from "./page.module.css";
@@ -146,7 +146,9 @@ export default function EditResourcePage() {
       formData.append("applicableLocation", locations.join(","));
       formData.append("experience", experiences.join(","));
       formData.append("industry", industries.join(","));
-      formData.append("hub", hubs.join(","));
+      if (hubs.length > 0) {
+        formData.append("hub", hubs.join(","));
+      }
       formData.append("isFree", String(isFree));
       formData.append("price", price.replace(/[^0-9.]/g, ""));
       if (uploadedFile instanceof File) {
@@ -314,7 +316,7 @@ export default function EditResourcePage() {
 
           <FormMultiSelect
             label="Industry"
-            options={SKILLS_OPTIONS}
+            options={CONTENT_INDUSTRY_OPTIONS}
             selected={industries}
             onChange={setIndustries}
             isOpen={openDropdown === 'industry'}

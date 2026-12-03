@@ -35,6 +35,7 @@ export interface CreateHubRequest {
   experience: string;
   resources?: string[]; // array of resourceIds
   pathways?: string[]; // array of pathwayIds
+  status?: 'draft' | 'public' | 'private';
 }
 
 export interface CreateHubResponse {

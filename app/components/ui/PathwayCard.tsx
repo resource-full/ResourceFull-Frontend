@@ -22,6 +22,7 @@ interface PathwayCardProps {
   href?: string;
   isPurchased?: boolean;
   isSaved?: boolean;
+  onToggleSave?: () => void;
 }
 
 const BookmarkIcon = () => (
@@ -66,7 +67,13 @@ export default function PathwayCard({
   href,
   isPurchased,
   isSaved,
+  onToggleSave,
 }: PathwayCardProps) {
+  const handleBookmarkClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    onToggleSave?.();
+  };
   const MAIN_COLORS: Record<PathwayCardVariant, string> = {
     purple: "#58169c",
     orange: "#ad3307",
@@ -92,11 +99,11 @@ export default function PathwayCard({
         {isPurchased ? (
           <div className={styles.openBadge}>Open</div>
         ) : isSaved ? (
-          <button className={styles.bookmarkBtn} aria-label="Bookmark">
+          <button className={styles.bookmarkBtn} aria-label="Remove from saved" onClick={handleBookmarkClick}>
             <BookmarkedIcon />
           </button>
         ) : (
-          <button className={styles.bookmarkBtn} aria-label="Bookmark">
+          <button className={styles.bookmarkBtn} aria-label="Save" onClick={handleBookmarkClick}>
             <BookmarkIcon />
           </button>
         )}

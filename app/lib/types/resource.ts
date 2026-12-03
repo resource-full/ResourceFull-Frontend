@@ -13,6 +13,7 @@ export interface Resource {
   coverPhoto: string;
   status: 'draft' | 'public' | 'private';
   owner: {
+    _id?: string;
     name: string;
     avatar: string;
   };

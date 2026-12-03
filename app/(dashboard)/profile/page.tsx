@@ -166,6 +166,7 @@ import { userAPI } from "@/app/lib/api/user";
 import { resourceAPI } from "@/app/lib/api/resource";
 import { pathwayAPI } from "@/app/lib/api/pathway";
 import { hubAPI } from "@/app/lib/api/hub";
+import ConfirmDeleteModal from "@/app/components/ui/ConfirmDeleteModal";
 import {
   UserProfileStats,
   UserProfileSocials,
@@ -327,6 +328,50 @@ export default function ProfilePage() {
     }
   };
 
+  const [pendingDelete, setPendingDelete] = useState<{ type: 'resource' | 'pathway' | 'hub'; id: string; title: string } | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const handleDelete = (type: 'resource' | 'pathway' | 'hub', id: string, title: string) => {
+    setOpenDropdownId(null);
+    setPendingDelete({ type, id, title });
+  };
+
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+    const { type, id } = pendingDelete;
+    setIsDeleting(true);
+    setStatusError(null);
+    try {
+      if (type === 'resource') await resourceAPI.deleteResource(id);
+      else if (type === 'pathway') await pathwayAPI.deletePathway(id);
+      else await hubAPI.deleteHub(id);
+      await fetchProfile();
+    } catch (e) {
+      const err = e as { response?: { data?: { message?: string } }; message?: string };
+      setStatusError(err.response?.data?.message || err.message || "Failed to delete.");
+      console.error("Failed to delete:", e);
+    } finally {
+      setIsDeleting(false);
+      setPendingDelete(null);
+    }
+  };
+
+  const [shareMessage, setShareMessage] = useState<string | null>(null);
+
+  const handleShare = async (type: 'resource' | 'pathway' | 'hub', id: string) => {
+    setOpenDropdownId(null);
+    try {
+      const path = type === 'resource' ? 'resources' : type === 'pathway' ? 'pathways' : 'hubs';
+      await navigator.clipboard.writeText(`${window.location.origin}/${path}/${id}`);
+      setShareMessage("Link copied to clipboard!");
+    } catch (err) {
+      console.error("Failed to copy share link", err);
+      setShareMessage("Failed to copy link.");
+    } finally {
+      setTimeout(() => setShareMessage(null), 2500);
+    }
+  };
+
   const renderStatus = (status: string) => {
     if (status === "Active") return <span className={`${styles.statusLabel} ${styles.statusActive}`}>{status}</span>;
     if (status === "Only Me") return <span className={`${styles.statusLabel} ${styles.statusOnlyMe}`}>{status}</span>;
@@ -364,6 +409,19 @@ export default function ProfilePage() {
           role="alert"
         >
           {statusError}
+        </div>
+      )}
+
+      {shareMessage && (
+        <div
+          style={{
+            position: "fixed", bottom: 24, left: "50%", transform: "translateX(-50%)", zIndex: 2000,
+            background: "#024385", color: "#fff", padding: "10px 20px", borderRadius: "9999px",
+            fontSize: "0.875rem", fontWeight: 500, boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+          }}
+          role="status"
+        >
+          {shareMessage}
         </div>
       )}
 
@@ -549,7 +607,7 @@ export default function ProfilePage() {
                             <Link href={`/edit-resource/${res.id}`} className={styles.dropdownItem}>
                               <EditIcon /> Edit
                             </Link>
-                            <button className={styles.dropdownItem} onClick={() => setOpenDropdownId(null)}>
+                            <button className={styles.dropdownItem} onClick={() => handleShare('resource', res.id)}>
                               <ShareIcon /> Share
                             </button>
                             <button className={styles.dropdownItem} disabled={changingStatusId === res.id} onClick={() => handleChangeStatus('resource', res.id, 'draft')}>
@@ -558,7 +616,7 @@ export default function ProfilePage() {
                             <button className={styles.dropdownItem} disabled={changingStatusId === res.id} onClick={() => handleChangeStatus('resource', res.id, 'private')}>
                               <LockIcon /> Mark as Only Me
                             </button>
-                            <button className={`${styles.dropdownItem} ${styles.dropdownItemDelete}`} onClick={() => setOpenDropdownId(null)}>
+                            <button className={`${styles.dropdownItem} ${styles.dropdownItemDelete}`} disabled={changingStatusId === res.id} onClick={() => handleDelete('resource', res.id, res.title)}>
                               <TrashIcon /> Delete
                             </button>
                           </div>
@@ -625,7 +683,7 @@ export default function ProfilePage() {
                             <Link href={`/edit-pathway/${pw.id}`} className={styles.dropdownItem}>
                               <EditIcon /> Edit
                             </Link>
-                            <button className={styles.dropdownItem} onClick={() => setOpenDropdownId(null)}>
+                            <button className={styles.dropdownItem} onClick={() => handleShare('pathway', pw.id)}>
                               <ShareIcon /> Share
                             </button>
                             <button className={styles.dropdownItem} disabled={changingStatusId === pw.id} onClick={() => handleChangeStatus('pathway', pw.id, 'draft')}>
@@ -634,7 +692,7 @@ export default function ProfilePage() {
                             <button className={styles.dropdownItem} disabled={changingStatusId === pw.id} onClick={() => handleChangeStatus('pathway', pw.id, 'private')}>
                               <LockIcon /> Mark as Only Me
                             </button>
-                            <button className={`${styles.dropdownItem} ${styles.dropdownItemDelete}`} onClick={() => setOpenDropdownId(null)}>
+                            <button className={`${styles.dropdownItem} ${styles.dropdownItemDelete}`} disabled={changingStatusId === pw.id} onClick={() => handleDelete('pathway', pw.id, pw.title)}>
                               <TrashIcon /> Delete
                             </button>
                           </div>
@@ -701,7 +759,7 @@ export default function ProfilePage() {
                             <Link href={`/edit-hub/${hub.id}`} className={styles.dropdownItem}>
                               <EditIcon /> Edit
                             </Link>
-                            <button className={styles.dropdownItem} onClick={() => setOpenDropdownId(null)}>
+                            <button className={styles.dropdownItem} onClick={() => handleShare('hub', hub.id)}>
                               <ShareIcon /> Share
                             </button>
                             <button className={styles.dropdownItem} disabled={changingStatusId === hub.id} onClick={() => handleChangeStatus('hub', hub.id, 'draft')}>
@@ -710,7 +768,7 @@ export default function ProfilePage() {
                             <button className={styles.dropdownItem} disabled={changingStatusId === hub.id} onClick={() => handleChangeStatus('hub', hub.id, 'private')}>
                               <LockIcon /> Mark as Only Me
                             </button>
-                            <button className={`${styles.dropdownItem} ${styles.dropdownItemDelete}`} onClick={() => setOpenDropdownId(null)}>
+                            <button className={`${styles.dropdownItem} ${styles.dropdownItemDelete}`} disabled={changingStatusId === hub.id} onClick={() => handleDelete('hub', hub.id, hub.title)}>
                               <TrashIcon /> Delete
                             </button>
                           </div>
@@ -781,7 +839,7 @@ export default function ProfilePage() {
                             <Link href={`/edit-${row.type}/${row.id}`} className={styles.dropdownItem}>
                               <EditIcon /> Edit
                             </Link>
-                            <button className={styles.dropdownItem} onClick={() => setOpenDropdownId(null)}>
+                            <button className={styles.dropdownItem} onClick={() => handleShare(row.type, row.id)}>
                               <ShareIcon /> Share
                             </button>
                             <button className={styles.dropdownItem} disabled={changingStatusId === row.id} onClick={() => handleChangeStatus(row.type, row.id, 'public')}>
@@ -796,7 +854,7 @@ export default function ProfilePage() {
                                 <DraftIcon /> Save as Draft
                               </button>
                             )}
-                            <button className={`${styles.dropdownItem} ${styles.dropdownItemDelete}`} onClick={() => setOpenDropdownId(null)}>
+                            <button className={`${styles.dropdownItem} ${styles.dropdownItemDelete}`} disabled={changingStatusId === row.id} onClick={() => handleDelete(row.type, row.id, row.title)}>
                               <TrashIcon /> Delete
                             </button>
                           </div>
@@ -811,6 +869,14 @@ export default function ProfilePage() {
         )}
       </div>
 
+      {pendingDelete && (
+        <ConfirmDeleteModal
+          message={`Are you sure you want to delete this ${pendingDelete.type.charAt(0).toUpperCase()}${pendingDelete.type.slice(1)}?`}
+          onCancel={() => setPendingDelete(null)}
+          onConfirm={confirmDelete}
+          isDeleting={isDeleting}
+        />
+      )}
     </div>
   );
 }

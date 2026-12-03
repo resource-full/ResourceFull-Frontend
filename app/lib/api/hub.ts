@@ -55,5 +55,15 @@ export const hubAPI = {
     removePathwayFromHub: async (id: string, pathwayId: string) => {
         const response = await apiClient.delete(`/hubs/${id}/pathways/${pathwayId}`);
         return response.data;
+    },
+
+    saveHub: async (id: string) => {
+        const response = await apiClient.post(`/hubs/${id}/save`);
+        return response.data;
+    },
+
+    unsaveHub: async (id: string) => {
+        const response = await apiClient.delete(`/hubs/${id}/save`);
+        return response.data;
     }
 };

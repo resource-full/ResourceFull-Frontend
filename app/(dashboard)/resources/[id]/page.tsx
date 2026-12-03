@@ -90,6 +90,17 @@ export default function ResourceDetailsPage({ params }: { params: Promise<{ id: 
   const [isPostingComment, setIsPostingComment] = useState(false);
   const [commentError, setCommentError] = useState<string | null>(null);
   const [showRateModal, setShowRateModal] = useState(false);
+  const [showShareToast, setShowShareToast] = useState(false);
+
+  const handleShare = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setShowShareToast(true);
+      setTimeout(() => setShowShareToast(false), 2500);
+    } catch (err) {
+      console.error("Failed to copy share link", err);
+    }
+  };
   const [isSubmittingRating, setIsSubmittingRating] = useState(false);
 
   const fetchComments = useCallback(async () => {
@@ -323,7 +334,7 @@ export default function ResourceDetailsPage({ params }: { params: Promise<{ id: 
                       <span className={styles.authorName}>{resource.authorName}</span>
                     </div>
                     <div className={styles.headerActions}>
-                      <button className={styles.iconBtn} aria-label="Share"><ShareIcon /></button>
+                      <button className={styles.iconBtn} aria-label="Share" onClick={handleShare}><ShareIcon /></button>
                       <button
                         className={styles.iconBtn}
                         aria-label="Bookmark"
@@ -496,6 +507,19 @@ export default function ResourceDetailsPage({ params }: { params: Promise<{ id: 
           onSubmit={handleSubmitRating}
           isSubmitting={isSubmittingRating}
         />
+      )}
+
+      {showShareToast && (
+        <div
+          style={{
+            position: "fixed", bottom: 24, left: "50%", transform: "translateX(-50%)", zIndex: 2000,
+            background: "#024385", color: "#fff", padding: "10px 20px", borderRadius: "9999px",
+            fontSize: "0.875rem", fontWeight: 500, boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+          }}
+          role="status"
+        >
+          Link copied to clipboard!
+        </div>
       )}
     </div>
   );
